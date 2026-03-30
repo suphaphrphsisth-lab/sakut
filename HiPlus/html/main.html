@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Society Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="navbar_brand" href="#">
+      <img
+        class="navbar_logo"
+        src="../img/Logo.png"
+        alt="Society Studio Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="navbar_logo-fallback" style="display:none;">S</div>
+
+      <div class="navbar_name">
+        <span class="navbar_name-bold">Society</span>
+        <span class="navbar_name-light">Studio</span>
+      </div>
+    </a>
+    <ul class="navbar_links">
+      <li><a href="main.html">หน้าหลัก</a></li>
+      <li><a href="shop.html" target="_blank" rel="noopener">ร้านค้า</a></li>
+      <li><a href="plan.html">บริการผ่อนชำระ</a></li>
+      <li><a href="Pawn service.html">บริการขายฝาก</a></li>
+      <li><a href="Contact.html">ช่องทางติดต่อ</a></li>
+    </ul>
+    <div class="navbar_cart" title="ตะกร้าสินค้า" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="cart-badge"></span>
+    </div>
+  </nav>
+  <section class="hero">
+  <div class="hero_bg"></div>
+  <div class="hero_content">
+    <div class="hero_badge">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2"/>
+        <line x1="2" y1="10" x2="22" y2="10"/>
+      </svg>
+      บัตรประชาชนใบเดียว
+    </div>
+    <h1 class="hero_title">
+      <span class="hero_title_line1">มือถือเครื่องต่อไปของคุณ</span><br/>
+      <span class="hero_title_line2">ผ่อนได้ ไม่ต้องรอ</span>
+    </h1>
+    <p class="hero_desc">
+      บริการผ่อนมือถือทั้งเครื่องใหม่และมือสอง ครบวงจร
+      รับ iPhone หรือ iPad ด้วยการผ่อนรายเดือนที่ยืดหยุ่น
+      เริ่มต้นเพียง 1850 บาท/เดือน
+    </p>
+    <div class="hero_buttons">
+      <a href="#" class="btn-primary">
+        เลือกดูโปรโมชั่น
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="plan.html" class="btn-secondary">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        ดูแผนผ่อนชำระ
+      </a>
+    </div>
+    <div class="hero_features">
+      <span>ผ่อนง่าย</span>
+      <span>อนุมัติไว</span>
+      <span>ไม่ใช้บัตรเครดิต</span>
+    </div>
+
+  </div>
+
+</section>
+<section class="brands">
+  <p class="brands_label">ตัวแทนจำหน่ายอย่างเป็นทางการ</p>
+  <div class="brands_list">
+    <span class="brands_item">iPhone</span>
+    <span class="brands_item">iPad</span>
+    <span class="brands_item">Apple Device</span>
+  </div>
+</section>
+<section class="promo-slider-section">
+  <div class="promo-slider-wrapper">
+    <div class="promo-slider-track" id="promoTrack">
+
+      <div class="promo-card">
+        <div class="promo-card-inner">
+          <img src="../img/popular1.jpg" alt="โปรโมชัน 1" class="promo-card-img" />
+          <div class="promo-card-overlay">
+            <button class="promo-btn">ดูสินค้า</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-card-inner">
+          <img src="../img/popular1.jpg" alt="โปรโมชัน 2" class="promo-card-img" />
+          <div class="promo-card-overlay">
+            <button class="promo-btn">ดูสินค้า</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-card-inner">
+          <img src="../img/popular1.jpg" alt="โปรโมชัน 3" class="promo-card-img" />
+          <div class="promo-card-overlay">
+            <button class="promo-btn">ดูสินค้า</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="promo-card-inner">
+          <img src="../img/popular1.jpg" alt="โปรโมชัน 4" class="promo-card-img" />
+          <div class="promo-card-overlay">
+            <button class="promo-btn">ดูสินค้า</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="promo-arrow promo-arrow--prev" id="promoArrowPrev" aria-label="ก่อนหน้า">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="promo-arrow promo-arrow--next" id="promoArrowNext" aria-label="ถัดไป">
+    <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="promo-dots" id="promoDots"></div>
+
+</section>
+<!-- END PROMO SLIDER SECTION -->
+
+<script>
+(function () {
+  const track = document.getElementById('promoTrack');
+  const dotsContainer = document.getElementById('promoDots');
+  const arrowPrev = document.getElementById('promoArrowPrev');
+  const arrowNext = document.getElementById('promoArrowNext');
+  const cards = track.querySelectorAll('.promo-card');
+  const total = cards.length;
+  let current = 0;
+  let startX = 0;
+  let isDragging = false;
+  let dragDelta = 0;
+
+  // สร้าง dots
+  cards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'promo-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'ไปหน้า ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function updateUI() {
+    // update dots
+    dotsContainer.querySelectorAll('.promo-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+    });
+    // update arrows — ซ่อน prev ถ้าอยู่ซ้ายสุด, ซ่อน next ถ้าอยู่ขวาสุด
+    arrowPrev.style.opacity = current === 0 ? '0' : '1';
+    arrowPrev.style.pointerEvents = current === 0 ? 'none' : 'auto';
+    arrowNext.style.opacity = current === total - 1 ? '0' : '1';
+    arrowNext.style.pointerEvents = current === total - 1 ? 'none' : 'auto';
+  }
+
+  function getCardWidth() { return cards[0].getBoundingClientRect().width; }
+  function getGap() { return 24; }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(index, total - 1));
+    const offset = current * (getCardWidth() + getGap());
+    track.style.transition = 'transform 0.45s cubic-bezier(0.4,0,0.2,1)';
+    track.style.transform = `translateX(calc(-${offset}px + var(--slider-peek)))`;
+    updateUI();
+  }
+
+  arrowPrev.addEventListener('click', () => goTo(current - 1));
+  arrowNext.addEventListener('click', () => goTo(current + 1));
+
+  // Touch
+  track.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+    track.style.transition = 'none';
+  }, { passive: true });
+
+  track.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    dragDelta = e.touches[0].clientX - startX;
+  }, { passive: true });
+
+  track.addEventListener('touchend', () => {
+    isDragging = false;
+    if (dragDelta < -50) goTo(current + 1);
+    else if (dragDelta > 50) goTo(current - 1);
+    else goTo(current);
+    dragDelta = 0;
+  });
+
+  // Mouse drag
+  track.addEventListener('mousedown', e => {
+    startX = e.clientX;
+    isDragging = true;
+    dragDelta = 0;
+    track.style.transition = 'none';
+    track.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    dragDelta = e.clientX - startX;
+    const offset = current * (getCardWidth() + getGap());
+    track.style.transform = `translateX(calc(-${offset}px + var(--slider-peek) + ${dragDelta}px))`;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.style.cursor = 'grab';
+    if (dragDelta < -50) goTo(current + 1);
+    else if (dragDelta > 50) goTo(current - 1);
+    else goTo(current);
+    dragDelta = 0;
+  });
+
+  goTo(0);
+})();
+</script>
+
+<section class="featured">
+  <div class="featured_header">
+    <div>
+      <p class="featured_label">FEATURED</p>
+      <h2 class="featured_title">สินค้ายอดนิยม</h2>
+    </div>
+    <a href="store.html" class="featured_viewall">
+      View All
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="featured_grid">
+    <a class="featured_card" href="tes.html">
+      <div class="featured_img-wrap">
+        <img src="../img/popular1.jpg" alt="iPhone 15 Pro Max" class="featured_img" />
+        <div class="featured_tags">
+          <span class="featured_tag featured_tag_dark">NEW</span>
+          <span class="featured_tag featured_tag_dark">FEATURED</span>
+        </div>
+      </div>
+      <div class="featured_info">
+        <p class="featured_brand">APPLE</p>
+        <p class="featured_name">iPhone 15 Pro Max 256GB</p>
+        <p class="featured_price">฿42,900</p>
+        <p class="featured_installment">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          ฿3,575/เดือน × 12 เดือน
+        </p>
+      </div>
+    </a>
+    <a class="featured_card" href="tes.html">
+      <div class="featured_img-wrap">
+        <img src="../img/popular1.jpg" alt="iPhone 14 Pro" class="featured_img" />
+        <div class="featured_tags">
+          <span class="featured_tag featured_tag_dark">NEW</span>
+          <span class="featured_tag featured_tag_dark">FEATURED</span>
+        </div>
+      </div>
+      <div class="featured_info">
+        <p class="featured_brand">APPLE</p>
+        <p class="featured_name">iPhone 14 Pro 128GB</p>
+        <p class="featured_price">฿32,900</p>
+        <p class="featured_installment">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          ฿2,742/เดือน × 12 เดือน
+        </p>
+      </div>
+    </a>
+    <a class="featured_card" href="tes.html">
+      <div class="featured_img-wrap">
+        <img src="../img/popular1.jpg" alt="iPad Pro" class="featured_img" />
+        <div class="featured_tags">
+          <span class="featured_tag featured_tag_light">USED</span>
+          <span class="featured_tag featured_tag_dark">FEATURED</span>
+        </div>
+      </div>
+      <div class="featured_info">
+        <p class="featured_brand">APPLE</p>
+        <p class="featured_name">iPad Pro 11" 256GB</p>
+        <p class="featured_price">฿28,900</p>
+        <p class="featured_installment">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          ฿2,408/เดือน × 12 เดือน
+        </p>
+      </div>
+    </a>
+    <a class="featured_card" href="tes.html">
+      <div class="featured_img-wrap">
+        <img src="../img/popular1.jpg" alt="iPhone 13" class="featured_img" />
+        <div class="featured_tags">
+          <span class="featured_tag featured_tag_dark">NEW</span>
+        </div>
+      </div>
+      <div class="featured_info">
+        <p class="featured_brand">APPLE</p>
+        <p class="featured_name">iPhone 13 128GB</p>
+        <p class="featured_price">฿22,900</p>
+        <p class="featured_installment">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          ฿1,908/เดือน × 12 เดือน
+        </p>
+      </div>
+    </a>
+    <a class="featured_card" href="tes.html">
+      <div class="featured_img-wrap">
+        <img src="../img/popular1.jpg" alt="iPad Air" class="featured_img" />
+        <div class="featured_tags">
+          <span class="featured_tag featured_tag_light">USED</span>
+        </div>
+      </div>
+      <div class="featured_info">
+        <p class="featured_brand">APPLE</p>
+        <p class="featured_name">iPad Air 64GB</p>
+        <p class="featured_price">฿18,900</p>
+        <p class="featured_installment">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          ฿1,575/เดือน × 12 เดือน
+        </p>
+      </div>
+    </a>
+    <a class="featured_card" href="tes.html">
+      <div class="featured_img-wrap">
+        <img src="../img/popular1.jpg" alt="Blue Power" class="featured_img" />
+        <div class="featured_tags">
+          <span class="featured_tag featured_tag_dark">NEW</span>
+          <span class="featured_tag featured_tag_dark">FEATURED</span>
+        </div>
+      </div>
+      <div class="featured_info">
+        <p class="featured_brand">BLUE POWER</p>
+        <p class="featured_name">Blue Power BP-X1 Pro</p>
+        <p class="featured_price">฿12,900</p>
+        <p class="featured_installment">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          ฿1,075/เดือน × 12 เดือน
+        </p>
+      </div>
+    </a>
+  </div>
+
+</section>
+
+<section class="why">
+  <div class="why_header">
+    <p class="why_label">WHY SOCIETY STUDIO</p>
+    <h2 class="why_title">วิธีที่คุ้มค่าที่สุดในการเป็นเจ้าของโทรศัพท์</h2>
+  </div>
+  <div class="why_grid">
+
+    <div class="why_card">
+      <div class="why_icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <h3 class="why_card-title">บัตรประชาชนใบเดียว</h3>
+      <p class="why_card-desc">ไม่ต้องใช้สเตทเมนต์ธนาคาร ไม่ต้องตรวจสอบเครดิต แค่นำบัตรประชาชนมา ก็สามารถรับเครื่องใหม่กลับบ้านได้เลย</p>
+    </div>
+
+    <div class="why_card">
+      <div class="why_icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3 class="why_card-title">รับเครื่องได้ทันที</h3>
+      <p class="why_card-desc">ขั้นตอนที่รวดเร็วของเราช่วยให้คุณได้รับการอนุมัติภายในไม่กี่นาที ไม่ต้องรอเป็นวัน และสามารถรับโทรศัพท์ของคุณได้ภายในวันเดียวกัน.</p>
+    </div>
+
+    <div class="why_card">
+      <div class="why_icon">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <h3 class="why_card-title">หลายตัวเลือกทั้งมือ1 &amp; มือ2</h3>
+      <p class="why_card-desc">เลือกได้ทั้งรุ่นเรือธงใหม่ล่าสุด หรือเครื่องมือสองที่ผ่านการตรวจสอบคุณภาพ ในราคาประหยัดกว่ามาก</p>
+    </div>
+
+    <div class="why_card">
+      <div class="why_icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3 class="why_card-title">การรับประกันสินค้า</h3>
+      <p class="why_card-desc">ทุกเครื่องมาพร้อมการรับประกัน มั่นใจได้ในคุณภาพสินค้าของเรา</p>
+    </div>
+
+    <div class="why_card">
+      <div class="why_icon">
+        <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      </div>
+      <h3 class="why_card-title">ติดต่อพนักงานได้ตลอดเวลา</h3>
+      <p class="why_card-desc">ผู้เชี่ยวชาญด้านเทคโนโลยีของเราจะช่วยคุณหาอุปกรณ์และแพ็กเกจที่เหมาะสมกับความต้องการและงบประมาณของคุณ</p>
+    </div>
+
+    <div class="why_card">
+      <div class="why_icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <h3 class="why_card-title">มีหลายแผนให้เลือก</h3>
+      <p class="why_card-desc">ผ่อนชำระรายเดือนตั้งแต่ 3 ถึง 24 เดือน จ่ายตามจังหวะของคุณ โดยไม่มีค่าธรรมเนียมแอบแฝง</p>
+    </div>
+
+  </div>
+</section>
+<footer class="footerbar">
+  <div class="footerbar_left">
+    <img src="../img/Logo.png" alt="Society Studio Logo" class="footerbar_logo"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="footerbar_logo-fallback" style="display:none;">S</div>
+    <span class="footerbar_copy">© 2026 Society Studio. All rights reserved.</span>
+  </div>
+  <nav class="footerbar_nav">
+
+    <div class="footerbar_dropdown" id="servicesDropdown">
+      <button class="footerbar_navbtn" id="servicesBtn">บริการอื่นๆ</button>
+      <div class="footerbar_dropdown-menu" id="servicesMenu">
+        <a href="shop.html" class="footerbar_dropdown-item">ร้านค้า</a>
+        <a href="plan.html" class="footerbar_dropdown-item">บริการผ่อนชำระ</a>
+        <a href="Pawn service.html" class="footerbar_dropdown-item">บริการฝากขาย</a>
+      </div>
+    </div>
+
+    <a href="Contact.html" class="footerbar_navbtn">ช่องทางติดต่อ</a>
+    <a href="Contact.html" class="footerbar_navbtn">ติดต่อพนักงาน</a>
+
+  </nav>
+
+  <div class="footerbar_socials">
+    <a href="https://www.facebook.com/SocietyStudioShop/about/" target="_blank" rel="noopener" class="footerbar_social" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://line.me/R/ti/p/@321slhyr?ts=10110214&oat_content=url#~" target="_blank" rel="noopener"class="footerbar_social" aria-label="LINE">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5C21 7.36 16.97 4 12 4S3 7.36 3 11.5c0 3.69 3.27 6.78 7.69 7.37.3.06.71.2.81.45.09.23.06.58.03.81l-.13.78c-.04.23-.18.9.79.49s5.22-3.08 7.12-5.27A6.6 6.6 0 0 0 21 11.5"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@society.studio7?_r=1&_t=ZS-94kyYEZhd7l" target="_blank" rel="noopener"class="footerbar_social" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+    </a>
+  </div>
+
+</footer>
+
+<script>
+(function () {
+  const btn = document.getElementById('servicesBtn');
+  const menu = document.getElementById('servicesMenu');
+  const dropdown = document.getElementById('servicesDropdown');
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = menu.classList.contains('open');
+    menu.classList.toggle('open', !isOpen);
+    btn.classList.toggle('active', !isOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+      menu.classList.remove('open');
+      btn.classList.remove('active');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

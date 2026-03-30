@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Store</title>
+<link href="../CSS/Tes.css" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --cream:#f5f0eb; --dark:#1a1a1a; --mid:#555; --light:#999; --border:#e0dbd4; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--dark); min-height:100vh; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:18px 48px; background:var(--cream); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:22px; letter-spacing:0.05em; }
+  .cart-btn { display:flex; align-items:center; gap:8px; background:var(--dark); color:#fff; border:none; padding:10px 20px; border-radius:50px; font-family:'DM Sans',sans-serif; font-size:14px; cursor:pointer; transition:background 0.2s; }
+  .cart-btn:hover { background:#333; }
+  .cart-count { background:#c0392b; color:#fff; font-size:11px; font-weight:700; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-left:2px; transition:transform 0.3s; }
+  .cart-count.bump { transform:scale(1.5); }
+
+  .page { display:none; animation:fadeIn 0.35s ease; }
+  .page.active { display:block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+  /* MODEL SELECTOR */
+  .model-selector { max-width:1100px; margin:32px auto 0; padding:0 32px; }
+  .model-selector__label { font-size:12px; text-transform:uppercase; letter-spacing:0.12em; color:var(--mid); margin-bottom:14px; }
+  .model-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:32px; }
+  .model-card { background:#fff; border:2px solid var(--border); border-radius:14px; padding:14px 12px 12px; cursor:pointer; transition:border-color 0.2s,box-shadow 0.2s; }
+  .model-card:hover { border-color:#aaa; }
+  .model-card.active { border-color:var(--dark); box-shadow:0 2px 12px rgba(0,0,0,0.08); }
+  .model-card__tags { display:flex; gap:5px; margin-bottom:8px; flex-wrap:wrap; }
+  .model-card__tag { font-size:10px; border:1px solid #ccc; border-radius:20px; padding:2px 8px; color:var(--mid); }
+  .model-card__tag--new { background:#f5f5f5; }
+  .model-card__tag--used { background:#fef9ec; }
+  .model-card__img { text-align:center; font-size:44px; padding:6px 0 10px; }
+  .model-card__brand { font-size:10px; color:var(--light); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px; }
+  .model-card__name { font-size:13px; font-weight:500; color:var(--dark); margin-bottom:6px; }
+  .model-card__price { font-size:12px; color:var(--mid); }
+
+  /* PRODUCT */
+  .product-wrap { max-width:1100px; margin:0 auto; padding:32px 32px 48px; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  .gallery .main-img { background:#fff; border-radius:16px; overflow:hidden; aspect-ratio:1; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); margin-bottom:16px; }
+  .main-img img { width:70%; object-fit:contain; transition:transform 0.4s; }
+  .main-img img:hover { transform:scale(1.05); }
+  .thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .thumb { background:#fff; border-radius:10px; border:2px solid transparent; overflow:hidden; aspect-ratio:1; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color 0.2s; padding:8px; }
+  .thumb img { width:80%; object-fit:contain; }
+  .thumb.active,.thumb:hover { border-color:var(--dark); }
+  .product-info .brand { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--light); margin-bottom:10px; }
+  .product-title { font-family:'Playfair Display',serif; font-size:36px; line-height:1.15; margin-bottom:14px; }
+  .product-desc { color:var(--mid); font-size:14px; line-height:1.7; margin-bottom:28px; }
+  hr { border:none; border-top:1px solid var(--border); margin:24px 0; }
+  .price-tag { font-family:'Playfair Display',serif; font-size:40px; margin-bottom:4px; }
+  .price-note { font-size:13px; color:var(--mid); margin-bottom:20px; }
+  .pay-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:28px; }
+  .pay-card { border:2px solid var(--border); border-radius:12px; padding:14px 16px; cursor:pointer; transition:border-color 0.2s,background 0.2s; }
+  .pay-card.active { border-color:var(--dark); background:#fff; }
+  .pay-card:hover { border-color:var(--dark); }
+  .pay-card-label { font-size:13px; font-weight:500; margin-bottom:4px; }
+  .pay-card-val { font-size:12px; color:var(--mid); }
+  .section-label { font-size:12px; text-transform:uppercase; letter-spacing:0.12em; color:var(--mid); margin-bottom:10px; }
+  .color-opts { display:flex; gap:10px; margin-bottom:24px; }
+  .color-swatch { width:34px; height:34px; border-radius:50%; cursor:pointer; border:3px solid transparent; outline:2px solid transparent; transition:outline-color 0.2s; }
+  .color-swatch.active { outline-color:var(--dark); outline-offset:3px; }
+  .storage-opts { display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap; }
+  .storage-btn { padding:8px 18px; border:2px solid var(--border); border-radius:50px; background:transparent; font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; transition:all 0.2s; }
+  .storage-btn.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+  .storage-btn:hover:not(.active) { border-color:var(--dark); }
+  .qty-row { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+  .qty-label { font-size:13px; color:var(--mid); }
+  .qty-ctrl { display:flex; align-items:center; border:1px solid var(--border); border-radius:50px; overflow:hidden; background:#fff; }
+  .qty-ctrl button { width:36px; height:36px; border:none; background:transparent; font-size:18px; cursor:pointer; color:var(--dark); transition:background 0.15s; display:flex; align-items:center; justify-content:center; }
+  .qty-ctrl button:hover { background:var(--cream); }
+  .qty-num { width:36px; text-align:center; font-size:14px; font-weight:500; }
+  .add-to-cart { width:100%; padding:17px; background:var(--dark); color:#fff; border:none; border-radius:50px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:background 0.2s,transform 0.15s; margin-bottom:12px; }
+  .add-to-cart:hover { background:#333; }
+  .add-to-cart:active { transform:scale(0.98); }
+  .wishlist-btn { width:100%; padding:15px; background:transparent; color:var(--dark); border:1.5px solid var(--border); border-radius:50px; font-family:'DM Sans',sans-serif; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:border-color 0.2s; margin-bottom:20px; }
+  .wishlist-btn:hover { border-color:var(--dark); }
+  .badges { display:flex; gap:20px; font-size:12px; color:var(--mid); }
+  .badge { display:flex; align-items:center; gap:6px; }
+
+  /* TOAST */
+  .toast { position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--dark); color:#fff; padding:14px 28px; border-radius:50px; font-size:14px; font-weight:500; z-index:999; transition:transform 0.35s cubic-bezier(.22,1,.36,1),opacity 0.35s; opacity:0; white-space:nowrap; }
+  .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+
+  /* CART */
+  .cart-wrap { max-width:860px; margin:0 auto; padding:48px 32px; }
+  .cart-title { font-family:'Playfair Display',serif; font-size:36px; margin-bottom:36px; }
+  .cart-empty { text-align:center; padding:80px 0; color:var(--mid); }
+  .cart-empty-icon { font-size:64px; margin-bottom:16px; }
+  .cart-empty p { font-size:16px; margin-bottom:24px; }
+  .continue-btn { background:var(--dark); color:#fff; border:none; padding:12px 28px; border-radius:50px; font-family:'DM Sans',sans-serif; font-size:14px; cursor:pointer; }
+  .continue-btn:hover { background:#333; }
+  .cart-items { margin-bottom:32px; }
+  .cart-item { display:grid; grid-template-columns:90px 1fr auto; gap:20px; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); }
+  .cart-item-img { background:#fff; border-radius:12px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; width:90px; height:90px; padding:8px; }
+  .cart-item-img img { width:100%; object-fit:contain; }
+  .cart-item-name { font-weight:500; font-size:15px; margin-bottom:4px; }
+  .cart-item-detail { font-size:12px; color:var(--mid); margin-bottom:10px; }
+  .cart-item-qty-ctrl { display:flex; align-items:center; border:1px solid var(--border); border-radius:50px; overflow:hidden; background:#fff; width:fit-content; }
+  .cart-item-qty-ctrl button { width:32px; height:32px; border:none; background:transparent; font-size:16px; cursor:pointer; color:var(--dark); display:flex; align-items:center; justify-content:center; }
+  .cart-item-qty-ctrl button:hover { background:var(--cream); }
+  .cart-item-qty-ctrl span { width:32px; text-align:center; font-size:14px; }
+  .remove-btn { background:transparent; border:none; color:var(--light); font-size:13px; cursor:pointer; margin-left:10px; text-decoration:underline; transition:color 0.2s; }
+  .remove-btn:hover { color:#c0392b; }
+  .cart-item-price { font-family:'Playfair Display',serif; font-size:20px; text-align:right; }
+  .cart-summary { background:#fff; border-radius:20px; padding:28px; border:1px solid var(--border); }
+  .summary-row { display:flex; justify-content:space-between; font-size:14px; margin-bottom:12px; color:var(--mid); }
+  .summary-total { display:flex; justify-content:space-between; align-items:center; font-family:'Playfair Display',serif; font-size:24px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
+  .checkout-btn { width:100%; margin-top:20px; padding:16px; background:var(--dark); color:#fff; border:none; border-radius:50px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; cursor:pointer; }
+  .checkout-btn:hover { background:#333; }
+
+  .back-btn { display:inline-flex; align-items:center; gap:6px; font-family:'DM Sans',sans-serif; font-size:14px; color:var(--light); background:none; border:none; cursor:pointer; padding:0; text-decoration:none; transition:color 0.15s; margin:24px 0 0 48px; }
+  .back-btn:hover { color:var(--dark); }
+  .back-arrow { display:flex; align-items:center; transition:transform 0.15s; }
+  .back-btn:hover .back-arrow { transform:translateX(-3px); }
+  .back-arrow svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+
+  @media (max-width:768px) {
+    .model-grid { grid-template-columns:repeat(2,1fr); }
+    .model-selector { padding:0 16px; }
+    .product-wrap { grid-template-columns:1fr; gap:32px; padding:24px 16px; }
+    nav { padding:14px 16px; }
+    .cart-wrap { padding:24px 16px; }
+    .cart-item { grid-template-columns:70px 1fr; }
+    .cart-item-price { grid-column:2; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">STORE</div>
+  <button class="cart-btn" onclick="showCart()">
+    Cart
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- PRODUCT PAGE -->
+<div class="page active" id="productPage">
+  <a class="back-btn" href="shop.html">
+    <span class="back-arrow"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></span>
+    กลับไปหน้าร้านค้า
+  </a>
+
+  <!-- MODEL SELECTOR GRID -->
+  <div class="model-selector">
+    <div class="model-selector__label">เลือกรุ่น</div>
+    <div class="model-grid" id="modelGrid"></div>
+  </div>
+
+  <div class="product-wrap">
+    <div class="gallery">
+      <div class="main-img">
+        <img id="mainImg" src="../img/popular1.jpg" alt="iPhone">
+      </div>
+      <div class="thumbs">
+        <div class="thumb active" onclick="selectThumb(this)"><img src="../img/popular1.jpg" alt=""></div>
+        <div class="thumb" onclick="selectThumb(this)"><img src="../img/popular1.jpg" alt=""></div>
+        <div class="thumb" onclick="selectThumb(this)"><img src="../img/popular1.jpg" alt=""></div>
+        <div class="thumb" onclick="selectThumb(this)"><img src="../img/popular1.jpg" alt=""></div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <div class="brand" id="pdBrand">APPLE</div>
+      <h1 class="product-title" id="pdTitle">iPhone 17 Pro Max 256GB</h1>
+      <p class="product-desc" id="pdDesc">iPhone ที่ทรงพลังที่สุด ดีไซน์ไทเทเนียม ชิป A19 Pro กล้อง 48MP แบตทั้งวัน</p>
+      <hr>
+
+      <div class="price-tag" id="pdPrice">$1,299</div>
+      <div class="price-note" id="pdNote">💳 หรือ $108/เดือน เป็นเวลา 12 เดือน</div>
+
+      <div class="pay-options">
+        <div class="pay-card active" onclick="selectPay(this)">
+          <div class="pay-card-label">⏱ Pay in Full</div>
+          <div class="pay-card-val" id="pdPayFull">$1,299</div>
+        </div>
+        <div class="pay-card" onclick="selectPay(this)">
+          <div class="pay-card-label">💳 Installment</div>
+          <div class="pay-card-val" id="pdPayMonth">$108/mo × 12mo</div>
+        </div>
+      </div>
+
+      <div class="section-label">Color <strong id="colorLabel">Natural Titanium</strong></div>
+      <div class="color-opts">
+        <div class="color-swatch active" style="background:#c9b99a" onclick="selectColor(this,'Natural Titanium')"></div>
+        <div class="color-swatch" style="background:#555f64" onclick="selectColor(this,'Black Titanium')"></div>
+        <div class="color-swatch" style="background:#e8e5df" onclick="selectColor(this,'White Titanium')"></div>
+        <div class="color-swatch" style="background:#3a5a4a" onclick="selectColor(this,'Desert Titanium')"></div>
+      </div>
+
+      <div class="section-label">Storage</div>
+      <div class="storage-opts" id="pdStorage">
+        <button class="storage-btn" onclick="selectStorage(this)">128GB</button>
+        <button class="storage-btn active" onclick="selectStorage(this)">256GB</button>
+        <button class="storage-btn" onclick="selectStorage(this)">512GB</button>
+        <button class="storage-btn" onclick="selectStorage(this)">1TB</button>
+      </div>
+
+      <div class="qty-row">
+        <span class="qty-label">Qty:</span>
+        <div class="qty-ctrl">
+          <button onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="qtyNum">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <button class="add-to-cart" onclick="addToCart()">🛒 Add to Cart</button>
+      <button class="wishlist-btn">🤍 Save to Wishlist</button>
+
+      <div class="badges">
+        <div class="badge">🛡 Warranty Included</div>
+        <div class="badge">🚚 Same-Day Pickup</div>
+        <div class="badge">✓ Quality Tested</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="cartPage">
+  <div class="cart-wrap">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:36px;">
+      <button class="back-btn" onclick="showProduct()" style="margin:0;">
+        <span class="back-arrow"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></span>
+        กลับ
+      </button>
+      <h1 class="cart-title" style="margin-bottom:0;">ตะกร้าสินค้า</h1>
+    </div>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ เพิ่มสินค้าในตะกร้าแล้ว!</div>
+
+<script>
+var MODELS = [
+  { name:'iPhone 17 Pro Max', brand:'Apple', price:1299, storage:['128GB','256GB','512GB','1TB'], condition:'new',  desc:'iPhone ที่ทรงพลังที่สุด ดีไซน์ไทเทเนียม ชิป A19 Pro กล้อง 48MP แบตทั้งวัน' },
+  { name:'iPhone 17 Pro',     brand:'Apple', price:1199, storage:['128GB','256GB','512GB','1TB'], condition:'new',  desc:'iPhone Pro บางเฉียบ ชิป A19 Pro กล้องครบชุด พร้อม Camera Control' },
+  { name:'iPhone Air',        brand:'Apple', price:899,  storage:['128GB','256GB','512GB'],       condition:'used', desc:'iPhone บางที่สุดเท่าที่เคยมีมา น้ำหนักเบา ชิป A18 จอ 6.6 นิ้ว' },
+  { name:'iPhone 17',         brand:'Apple', price:999,  storage:['128GB','256GB','512GB'],       condition:'new',  desc:'iPhone รุ่นมาตรฐาน ชิป A19 กล้องหลัง 48MP แบตทั้งวัน' },
+  { name:'iPhone 16 Plus',    brand:'Apple', price:1099, storage:['128GB','256GB','512GB','1TB'], condition:'new',  desc:'iPhone จอใหญ่ 6.7 นิ้ว ชิป A18 รองรับ Apple Intelligence' },
+  { name:'iPhone 16 E',       brand:'Apple', price:699,  storage:['128GB','256GB'],              condition:'used', desc:'iPhone รุ่นประหยัด ชิป A16 Bionic กล้องหลัก 48MP ราคาเข้าถึงได้' },
+  { name:'iPhone 16',         brand:'Apple', price:999,  storage:['128GB','256GB','512GB','1TB'], condition:'new',  desc:'iPhone รุ่นมาตรฐาน ชิป A18 Camera Control รองรับ Apple Intelligence' },
+  { name:'iPhone 15',         brand:'Apple', price:799,  storage:['128GB','256GB','512GB'],       condition:'new',  desc:'iPhone คลาสสิก ชิป A16 Bionic Dynamic Island พอร์ต USB-C' },
+];
+
+var currentModel = MODELS[0];
+var cart = [];
+var qty = 1;
+var selectedColor = 'Natural Titanium';
+var selectedStorage = '256GB';
+
+function buildModelGrid() {
+  var grid = document.getElementById('modelGrid');
+  grid.innerHTML = MODELS.map(function(m, i) {
+    var tag = m.condition === 'used'
+      ? '<span class="model-card__tag model-card__tag--used">มือ2</span>'
+      : '<span class="model-card__tag model-card__tag--new">ใหม่</span>';
+    return '<div class="model-card' + (i===0?' active':'') + '" onclick="selectModel(' + i + ')">'
+      + '<div class="model-card__tags">' + tag + '<span class="model-card__tag">ฟีเจอร์</span></div>'
+      + '<div class="model-card__img">📱</div>'
+      + '<div class="model-card__brand">' + m.brand + '</div>'
+      + '<div class="model-card__name">' + m.name + '</div>'
+      + '<div class="model-card__price">$' + m.price.toLocaleString() + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+function selectModel(index) {
+  var m = MODELS[index];
+  currentModel = m;
+
+  document.querySelectorAll('.model-card').forEach(function(c, i) {
+    c.classList.toggle('active', i === index);
+  });
+
+  var defaultStorage = m.storage[1] || m.storage[0];
+  document.getElementById('pdTitle').textContent = m.name + ' ' + defaultStorage;
+  document.getElementById('pdBrand').textContent = m.brand.toUpperCase();
+  document.getElementById('pdDesc').textContent = m.desc;
+
+  var monthly = Math.round(m.price / 12);
+  document.getElementById('pdPrice').textContent = '$' + m.price.toLocaleString();
+  document.getElementById('pdNote').textContent = '💳 หรือ $' + monthly + '/เดือน เป็นเวลา 12 เดือน';
+  document.getElementById('pdPayFull').textContent = '$' + m.price.toLocaleString();
+  document.getElementById('pdPayMonth').textContent = '$' + monthly + '/mo × 12mo';
+
+  document.getElementById('pdStorage').innerHTML = m.storage.map(function(s, i) {
+    return '<button class="storage-btn' + (i===1||m.storage.length===1?' active':'') + '" onclick="selectStorage(this)">' + s + '</button>';
+  }).join('');
+  selectedStorage = defaultStorage;
+
+  document.querySelectorAll('.pay-card').forEach(function(c, i) {
+    c.classList.toggle('active', i === 0);
+  });
+
+  document.querySelector('.product-wrap').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('qtyNum').textContent = qty;
+}
+
+function selectThumb(el) {
+  document.querySelectorAll('.thumb').forEach(function(t) { t.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('mainImg').src = el.querySelector('img').src;
+}
+
+function selectPay(el) {
+  document.querySelectorAll('.pay-card').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+function selectColor(el, name) {
+  document.querySelectorAll('.color-swatch').forEach(function(s) { s.classList.remove('active'); });
+  el.classList.add('active');
+  selectedColor = name;
+  document.getElementById('colorLabel').textContent = name;
+}
+
+function selectStorage(el) {
+  document.querySelectorAll('.storage-btn').forEach(function(b) { b.classList.remove('active'); });
+  el.classList.add('active');
+  selectedStorage = el.textContent;
+}
+
+function addToCart() {
+  var key = currentModel.name + '-' + selectedColor + '-' + selectedStorage;
+  var existing = cart.find(function(i) { return i.key === key; });
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ key:key, name:currentModel.name, color:selectedColor, storage:selectedStorage, price:currentModel.price, qty:qty, img:document.getElementById('mainImg').src });
+  }
+  updateCartCount();
+  showToast();
+}
+
+function updateCartCount() {
+  var total = cart.reduce(function(s,i){ return s+i.qty; }, 0);
+  var el = document.getElementById('cartCount');
+  el.textContent = total;
+  el.classList.add('bump');
+  setTimeout(function(){ el.classList.remove('bump'); }, 300);
+}
+
+function showToast() {
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+
+function showCart() {
+  document.getElementById('productPage').classList.remove('active');
+  document.getElementById('cartPage').classList.add('active');
+  renderCart();
+}
+
+function showProduct() {
+  document.getElementById('cartPage').classList.remove('active');
+  document.getElementById('productPage').classList.add('active');
+}
+
+function removeItem(key) {
+  cart = cart.filter(function(i){ return i.key !== key; });
+  updateCartCount();
+  renderCart();
+}
+
+function changeCartQty(key, d) {
+  var item = cart.find(function(i){ return i.key === key; });
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + d);
+  updateCartCount();
+  renderCart();
+}
+
+function renderCart() {
+  var el = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    el.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>ตะกร้าของคุณว่างเปล่า</p><button class="continue-btn" onclick="showProduct()">ช้อปปิ้งต่อ</button></div>';
+    return;
+  }
+  var subtotal = cart.reduce(function(s,i){ return s + i.price*i.qty; }, 0);
+  var itemsHtml = cart.map(function(item) {
+    var k = item.key.replace(/'/g,"\\'");
+    return '<div class="cart-item">'
+      + '<div class="cart-item-img"><img src="'+item.img+'" alt="'+item.name+'"></div>'
+      + '<div><div class="cart-item-name">'+item.name+'</div>'
+      + '<div class="cart-item-detail">'+item.color+' · '+item.storage+'</div>'
+      + '<div style="display:flex;align-items:center;gap:10px;">'
+      + '<div class="cart-item-qty-ctrl">'
+      + '<button onclick="changeCartQty(\''+k+'\',-1)">−</button>'
+      + '<span>'+item.qty+'</span>'
+      + '<button onclick="changeCartQty(\''+k+'\',1)">+</button>'
+      + '</div>'
+      + '<button class="remove-btn" onclick="removeItem(\''+k+'\')">ลบ</button>'
+      + '</div></div>'
+      + '<div class="cart-item-price">$'+(item.price*item.qty).toLocaleString()+'</div>'
+      + '</div>';
+  }).join('');
+  el.innerHTML = '<div class="cart-items">'+itemsHtml+'</div>'
+    + '<div class="cart-summary">'
+    + '<div class="summary-row"><span>ยอดรวม</span><span>$'+subtotal.toLocaleString()+'</span></div>'
+    + '<div class="summary-row"><span>ค่าจัดส่ง</span><span>ฟรี</span></div>'
+    + '<div class="summary-total"><span>รวมทั้งหมด</span><span>$'+subtotal.toLocaleString()+'</span></div>'
+    + '<button class="checkout-btn">ดำเนินการชำระเงิน →</button>'
+    + '</div>';
+}
+
+buildModelGrid();
+</script>
+</body>
+</html>

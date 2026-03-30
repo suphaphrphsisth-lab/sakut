@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บริการขายฝาก — Society Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Pawn service.css">
+</head>
+<body>
+
+<!-- ── NAVBAR ────────────────────────────────────────────────── -->
+<nav class="cs-navbar">
+  <a class="cs-navbar__brand" href="main.html">
+    <div class="cs-navbar__logo-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="5" y="2" width="14" height="20" rx="2"/>
+        <line x1="12" y1="18" x2="12.01" y2="18"/>
+      </svg>
+    </div>
+    <div class="cs-navbar__name">
+      <span class="cs-navbar__name-bold">Society</span>
+      <span class="cs-navbar__name-light">Studio</span>
+    </div>
+  </a>
+
+  <ul class="cs-navbar__links">
+    <li><a href="main.html">หน้าหลัก</a></li>
+    <li><a href="shop.html">ร้านต้า</a></li>
+    <li><a href="plan.html">บริการผ่อนชำระ</a></li>
+    <li><a href="Pawn service.html" class="active">บริการขายฝาก</a></li>
+    <li><a href="about.html">เกี่ยวกับ</a></li>
+    <li><a href="contact.html">ช่องทางติดต่อ</a></li>
+  </ul>
+
+  <div class="cs-navbar__right">
+    <button class="cs-navbar__icon-btn" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+      </svg>
+    </button>
+    <a href="cart.html" class="cs-navbar__icon-btn" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="cs-hero">
+  <div class="cs-hero__inner">
+    <p class="cs-hero__label">บริการขายฝาก</p>
+    <h1 class="cs-hero__title">รับเงินสดจากอุปกรณ์<br>ที่คุณมีอยู่</h1>
+    <p class="cs-hero__desc">
+      ขายฝากโทรศัพท์และแท็บเล็ตของคุณกับเรา รับเงินสดทันที
+      ไม่ต้องตรวจเครดิต และสามารถไถ่คืนได้ในระยะเวลาที่กำหนด
+    </p>
+    <div class="cs-hero__btns">
+      <a href="contact.html" class="cs-btn cs-btn--primary">
+        ติดต่อขายฝาก
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+      <a href="#cs-calc" class="cs-btn cs-btn--ghost">ประเมินราคาฟรี</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="cs-how">
+  <div class="cs-how__inner">
+    <p class="cs-how__label">ขั้นตอน</p>
+    <h2 class="cs-how__title">วิธีการขายฝาก</h2>
+    <div class="cs-how__steps">
+
+      <div class="cs-step">
+        <div class="cs-step__icon-wrap">
+          <div class="cs-step__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <span class="cs-step__num">1</span>
+        </div>
+        <h3 class="cs-step__title">นำอุปกรณ์มาประเมิน</h3>
+        <p class="cs-step__desc">นำโทรศัพท์หรือแท็บเล็ตของคุณมาที่ร้าน ทีมงานจะประเมินราคาให้ฟรี</p>
+      </div>
+
+      <div class="cs-step">
+        <div class="cs-step__icon-wrap">
+          <div class="cs-step__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <span class="cs-step__num">2</span>
+        </div>
+        <h3 class="cs-step__title">รับเงินสดทันที</h3>
+        <p class="cs-step__desc">เมื่อตกลงราคาแล้ว รับเงินสดได้เลย ไม่ต้องรอนาน ไม่ต้องตรวจเครดิต</p>
+      </div>
+
+      <div class="cs-step">
+        <div class="cs-step__icon-wrap">
+          <div class="cs-step__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M23 4v6h-6M1 20v-6h6"/>
+              <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+            </svg>
+          </div>
+          <span class="cs-step__num">3</span>
+        </div>
+        <h3 class="cs-step__title">ไถ่คืนได้ทุกเมื่อ</h3>
+        <p class="cs-step__desc">ต้องการอุปกรณ์คืน สามารถไถ่ถอนได้ภายในระยะเวลาที่กำหนด</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ─────────────────────────────────────────────────── -->
+<section class="cs-why">
+  <div class="cs-why__inner">
+    <p class="cs-why__label">ทำไมต้องเลือกเรา</p>
+    <h2 class="cs-why__title">ข้อดีของบริการขายฝาก<br>กับ Society Studio</h2>
+    <div class="cs-why__grid">
+
+      <div class="cs-why-card">
+        <div class="cs-why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3 class="cs-why-card__title">รับเงินไว ทันใจ</h3>
+        <p class="cs-why-card__desc">ประเมินและรับเงินภายใน 30 นาที ไม่ต้องรอนาน</p>
+      </div>
+
+      <div class="cs-why-card">
+        <div class="cs-why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="cs-why-card__title">ปลอดภัย มีสัญญา</h3>
+        <p class="cs-why-card__desc">ทำสัญญาถูกต้องตามกฎหมาย อุปกรณ์ของคุณปลอดภัยแน่นอน</p>
+      </div>
+
+      <div class="cs-why-card">
+        <div class="cs-why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+        <h3 class="cs-why-card__title">ราคาดี ไม่โกง</h3>
+        <p class="cs-why-card__desc">ประเมินราคาตามตลาด โปร่งใส ไม่มีค่าใช้จ่ายซ่อนเร้น</p>
+      </div>
+
+      <div class="cs-why-card">
+        <div class="cs-why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3 class="cs-why-card__title">รับอุปกรณ์หลายรุ่น</h3>
+        <p class="cs-why-card__desc">รับทั้ง iPhone, iPad, Samsung และแบรนด์ดังอื่นๆ</p>
+      </div>
+
+      <div class="cs-why-card">
+        <div class="cs-why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+        </div>
+        <h3 class="cs-why-card__title">ไถ่คืนได้ยืดหยุ่น</h3>
+        <p class="cs-why-card__desc">ระยะเวลาไถ่คืน 1–3 เดือน สามารถต่อสัญญาได้ตามตกลง</p>
+      </div>
+
+      <div class="cs-why-card">
+        <div class="cs-why-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+        </div>
+        <h3 class="cs-why-card__title">ปรึกษาได้ตลอดเวลา</h3>
+        <p class="cs-why-card__desc">ทีมงานพร้อมให้คำปรึกษาผ่าน LINE และ Facebook ทุกวัน</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICE CALCULATOR ───────────────────────────────────────── -->
+<section class="cs-calc" id="cs-calc">
+  <div class="cs-calc__inner">
+    <p class="cs-calc__label">ประเมินราคาเบื้องต้น</p>
+    <h2 class="cs-calc__title">รู้ราคาก่อนตัดสินใจ</h2>
+    <p class="cs-calc__desc">เลือกรุ่นอุปกรณ์เพื่อดูราคารับซื้อโดยประมาณ</p>
+
+    <div class="cs-calc__card">
+      <div class="cs-calc__row">
+        <label class="cs-calc__label-field" for="deviceBrand">แบรนด์</label>
+        <div class="cs-calc__select-wrap">
+          <select class="cs-calc__select" id="deviceBrand">
+            <option value="">เลือกแบรนด์</option>
+            <option value="apple">Apple</option>
+            <option value="samsung">Samsung</option>
+            <option value="other">อื่นๆ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cs-calc__row">
+        <label class="cs-calc__label-field" for="deviceModel">รุ่น</label>
+        <input class="cs-calc__input" id="deviceModel" type="text" placeholder="เช่น iPhone 14 Pro, Galaxy S23">
+      </div>
+
+      <div class="cs-calc__row">
+        <label class="cs-calc__label-field">สภาพอุปกรณ์</label>
+        <div class="cs-calc__conditions">
+          <button class="cs-calc__cond-btn is-active" data-cond="excellent">ดีมาก</button>
+          <button class="cs-calc__cond-btn" data-cond="good">ดี</button>
+          <button class="cs-calc__cond-btn" data-cond="fair">พอใช้</button>
+          <button class="cs-calc__cond-btn" data-cond="poor">ชำรุด</button>
+        </div>
+      </div>
+
+      <div class="cs-calc__result" id="calcResult">
+        <div class="cs-calc__result-label">ราคารับฝากโดยประมาณ</div>
+        <div class="cs-calc__result-value" id="calcValue">กรอกข้อมูลเพื่อประเมิน</div>
+        <p class="cs-calc__result-note">* ราคาจริงขึ้นอยู่กับการตรวจสอบอุปกรณ์จริง</p>
+      </div>
+
+      <div class="cs-calc__btns">
+        <button class="cs-btn cs-btn--primary" id="calcBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          ประเมินราคา
+        </button>
+        <a href="contact.html" class="cs-btn cs-btn--ghost">ติดต่อขายฝาก</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────────────────── -->
+<section class="cs-faq">
+  <div class="cs-faq__inner">
+    <h2 class="cs-faq__title">คำถามที่พบบ่อย</h2>
+
+    <div class="cs-faq__list">
+
+      <div class="cs-faq__item">
+        <button class="cs-faq__trigger" aria-expanded="false">
+          ขายฝากแตกต่างจากขายทั่วไปอย่างไร?
+          <svg class="cs-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cs-faq__body">
+          <p>การขายฝากคือการนำอุปกรณ์มาเป็นหลักประกันเพื่อรับเงินสด โดยคุณยังมีสิทธิ์ <strong>ไถ่คืนอุปกรณ์ได้</strong> ภายในระยะเวลาที่กำหนด ต่างจากการขายทั่วไปที่โอนกรรมสิทธิ์ถาวร</p>
+        </div>
+      </div>
+
+      <div class="cs-faq__item">
+        <button class="cs-faq__trigger" aria-expanded="false">
+          ต้องใช้เอกสารอะไรบ้าง?
+          <svg class="cs-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cs-faq__body">
+          <p>ใช้เพียง <strong>บัตรประชาชน</strong> และ <strong>อุปกรณ์</strong> ที่ต้องการขายฝาก พร้อมอุปกรณ์เสริมถ้ามี (กล่อง, สายชาร์จ) เพื่อประเมินราคาที่สูงขึ้น</p>
+        </div>
+      </div>
+
+      <div class="cs-faq__item">
+        <button class="cs-faq__trigger" aria-expanded="false">
+          ระยะเวลาไถ่คืนนานแค่ไหน?
+          <svg class="cs-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cs-faq__body">
+          <p>โดยปกติระยะเวลาไถ่คืนคือ <strong>1–3 เดือน</strong> และสามารถต่อสัญญาได้ตามการตกลงกัน หากไม่มาไถ่คืนในระยะเวลา อุปกรณ์จะตกเป็นของร้าน</p>
+        </div>
+      </div>
+
+      <div class="cs-faq__item">
+        <button class="cs-faq__trigger" aria-expanded="false">
+          รับอุปกรณ์รุ่นไหนบ้าง?
+          <svg class="cs-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="cs-faq__body">
+          <p>รับทั้ง <strong>iPhone, iPad</strong> (ทุกรุ่น), <strong>Samsung Galaxy</strong> (S series, Note series), และสมาร์ทโฟนแบรนด์ดังอื่นๆ ราคาขึ้นอยู่กับรุ่นและสภาพ</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────── -->
+<section class="cs-cta">
+  <div class="cs-cta__inner">
+    <h2 class="cs-cta__title">พร้อมขายฝากแล้วใช่ไหม?</h2>
+    <p class="cs-cta__desc">ติดต่อเราเพื่อนัดหมายประเมินราคา หรือมาที่ร้านได้เลย ไม่มีค่าใช้จ่ายในการประเมิน</p>
+    <div class="cs-cta__btns">
+      <a href="contact.html" class="cs-btn cs-btn--white">
+        ติดต่อขายฝาก
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+      <a href="https://line.me/R/ti/p/@321slhyr" target="_blank" rel="noopener" class="cs-btn cs-btn--outline-white">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 11.5C21 7.36 16.97 4 12 4S3 7.36 3 11.5c0 3.69 3.27 6.78 7.69 7.37.3.06.71.2.81.45.09.23.06.58.03.81l-.13.78c-.04.23-.18.9.79.49s5.22-3.08 7.12-5.27A6.6 6.6 0 0021 11.5"/>
+        </svg>
+        ติดต่อผ่าน LINE
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── FAQ accordion ────────────────────────────────────────────
+document.querySelectorAll('.cs-faq__trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const item = trigger.closest('.cs-faq__item');
+    const isOpen = item.classList.toggle('is-open');
+    trigger.setAttribute('aria-expanded', isOpen);
+  });
+});
+
+// ── Condition selector ───────────────────────────────────────
+document.querySelectorAll('.cs-calc__cond-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cs-calc__cond-btn').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+  });
+});
+
+// ── Price estimator ──────────────────────────────────────────
+document.getElementById('calcBtn').addEventListener('click', () => {
+  const brand = document.getElementById('deviceBrand').value;
+  const model = document.getElementById('deviceModel').value.trim();
+  const cond  = document.querySelector('.cs-calc__cond-btn.is-active')?.dataset.cond;
+  const val   = document.getElementById('calcValue');
+
+  if (!brand || !model) {
+    val.textContent = 'กรุณากรอกข้อมูลให้ครบ';
+    val.style.color = '#e5533d';
+    setTimeout(() => { val.style.color = ''; }, 2000);
+    return;
+  }
+
+  const base = brand === 'apple' ? 15000 : brand === 'samsung' ? 8000 : 5000;
+  const mult = { excellent: 1, good: 0.8, fair: 0.6, poor: 0.4 }[cond] || 1;
+  const min  = Math.round(base * mult * 0.85 / 100) * 100;
+  const max  = Math.round(base * mult / 100) * 100;
+
+  val.textContent = `฿${min.toLocaleString()} – ฿${max.toLocaleString()}`;
+  val.style.color = '#1a1a1a';
+});
+</script>
+
+</body>
+</html>

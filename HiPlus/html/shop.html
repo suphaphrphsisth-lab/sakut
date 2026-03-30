@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Society Shop</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="../CSS/shop.css">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+          body, * { font-family: 'Noto Sans Thai', sans-serif !important; }
+        </style>
+        <style>
+          a.shop-card,
+          a.shop-card * {
+            text-decoration: none !important;
+            color: inherit;
+          }
+          a.shop-card {
+            display: flex;
+            flex-direction: column;
+          }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+          <a class="navbar_brand" href="#">
+            <img class="navbar_logo" src="../img/Logo.png" alt="Society Studio Logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="navbar_logo-fallback" style="display:none;">S</div>
+            <div class="navbar_name">
+              <span class="navbar_name-bold">Society</span>
+              <span class="navbar_name-light">Studio</span>
+            </div>
+          </a>
+          <ul class="navbar_links">
+            <li><a href="main.html">หน้าหลัก</a></li>
+            <li><a href="shop.html">ร้านค้า</a></li>
+            <li><a href="plan.html">บริการผ่อนชำระ</a></li>
+            <li><a href="Pawn service.html">บริการขายฝาก</a></li>
+            <li><a href="Contact.html">ช่องทางติดต่อ</a></li>
+          </ul>
+         <div class="navbar_cart" title="ตะกร้าสินค้า" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="cart-badge"></span>
+    </div>
+        </nav>
+
+        <section class="shop-section" aria-label="Shop">
+          <div class="shop-section__inner">
+
+            <header class="shop-section__header">
+              <h2 class="shop-section__title">ร้านค้า</h2>
+              <p class="shop-section__subtitle">เลือกดูสินค้าของเรา ทั้งอุปกรณ์ใหม่และอุปกรณ์มือสองที่ผ่านการรับรองคุณภาพ</p>
+            </header>
+
+            <div class="shop-section__toolbar" role="search">
+              <div class="shop-section__search-wrap">
+                <svg class="shop-section__search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="5.5"/>
+                  <path d="M17 17l-3.5-3.5" stroke-linecap="round"/>
+                </svg>
+                <input class="shop-section__search" type="search" placeholder="ค้นหามือถือที่ต้องการ" aria-label="Search devices">
+              </div>
+              <div class="shop-section__filters" role="group" aria-label="Filter options">
+                <div class="shop-section__select-wrap">
+                  <select class="shop-section__select" aria-label="Device type">
+                    <option>อุปกรณ์ทั้งหมด</option>
+                    <option>โทรศัพท์</option>
+                    <option>เเทบเล็ต</option>
+                    <option>เเลปท็อป</option>
+                    <option>อุปกรณ์เสริม</option>
+                  </select>
+                </div>
+                <div class="shop-section__select-wrap">
+                  <select class="shop-section__select" aria-label="Condition">
+                    <option>ทุกสภาพ</option>
+                    <option>มือ1</option>
+                    <option>มือ2</option>
+                    <option>สินค้าที่นำมาปรับปรุงใหม่</option>
+                  </select>
+                </div>
+                <div class="shop-section__select-wrap">
+                  <select class="shop-section__select" aria-label="Sort by">
+                    <option>ใหม่</option>
+                    <option>Price: ราคาต่ำ-สูง</option>
+                    <option>Price: ราคาสูง-ต่ำ</option>
+                    <option>เป็นที่นิยม</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="shop-section__grid" role="list">
+
+              <!-- Card 1 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone 17 Pro Max" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--new">ใหม่</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone 17 Pro Max</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 2 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone 17 Pro" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--new">ใหม่</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone 17 Pro</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 3 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone air" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--used">มือ2</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone air</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 4 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone 17" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--new">ใหม่</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone 17</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 5 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone 16 plus" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--new">ใหม่</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone 16 plus</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 6 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone 16 E" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--used">มือ2</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone 16 E</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 7 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone 16" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--new">ใหม่</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone 16</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Card 8 -->
+              <a href="Tes.html" class="shop-card" role="listitem">
+                <div class="shop-card__media">
+                  <img class="shop-card__img" src="../img/popular1.jpg" alt="iPhone 15" loading="lazy">
+                  <div class="shop-card__tags">
+                    <span class="shop-card__tag shop-card__tag--new">ใหม่</span>
+                    <span class="shop-card__tag shop-card__tag--featured">ฟีเจอร์</span>
+                  </div>
+                </div>
+                <div class="shop-card__body">
+                  <span class="shop-card__brand">Add</span>
+                  <h3 class="shop-card__name">iPhone 15</h3>
+                  <div class="shop-card__price-row">
+                    <span class="shop-card__price">Add</span>
+                    <span class="shop-card__installment">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                      Add
+                    </span>
+                  </div>
+                </div>
+              </a>
+
+            </div>
+          </div>
+        </section>
+
+        <footer class="footerbar">
+          <div class="footerbar_left">
+            <img src="../img/Logo.png" alt="Society Studio Logo" class="footerbar_logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="footerbar_logo-fallback" style="display:none;">S</div>
+            <span class="footerbar_copy">© 2026 Society Studio. All rights reserved.</span>
+          </div>
+          <nav class="footerbar_nav">
+            <div class="footerbar_dropdown" id="servicesDropdown">
+              <button class="footerbar_navbtn" id="servicesBtn">บริการอื่นๆ</button>
+              <div class="footerbar_dropdown-menu" id="servicesMenu">
+                <a href="shop.html" class="footerbar_dropdown-item">ร้านค้า</a>
+                <a href="plan.html" class="footerbar_dropdown-item">บริการผ่อนชำระ</a>
+                <a href="Pawn service.html" class="footerbar_dropdown-item">บริการฝากขาย</a>
+              </div>
+            </div>
+            <a href="Contact.html" class="footerbar_navbtn">ช่องทางติดต่อ</a>
+            <a href="Contact.html" class="footerbar_navbtn">ติดต่อพนักงาน</a>
+          </nav>
+          <div class="footerbar_socials">
+            
+            <a href="https://www.facebook.com/SocietyStudioShop/about/" target="_blank" rel="noopener" class="footerbar_social" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://line.me/R/ti/p/@321slhyr?ts=10110214&oat_content=url#~" target="_blank" rel="noopener" class="footerbar_social" aria-label="LINE">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5C21 7.36 16.97 4 12 4S3 7.36 3 11.5c0 3.69 3.27 6.78 7.69 7.37.3.06.71.2.81.45.09.23.06.58.03.81l-.13.78c-.04.23-.18.9.79.49s5.22-3.08 7.12-5.27A6.6 6.6 0 0 0 21 11.5"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@society.studio7?_r=1&_t=ZS-94kyYEZhd7l" target="_blank" rel="noopener"class="footerbar_social" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </footer>
+
+        <script>
+        (function () {
+          const btn = document.getElementById('servicesBtn');
+          const menu = document.getElementById('servicesMenu');
+          const dropdown = document.getElementById('servicesDropdown');
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = menu.classList.contains('open');
+            menu.classList.toggle('open', !isOpen);
+            btn.classList.toggle('active', !isOpen);
+          });
+          document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+              menu.classList.remove('open');
+              btn.classList.remove('active');
+            }
+          });
+        })();
+        </script>
+    </body>
+</html>

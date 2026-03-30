@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Society Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Contact.css">
+</head>
+<body>
+
+   <nav class="navbar">
+    <a class="navbar_brand" href="#">
+      <img
+        class="navbar_logo"
+        src="../img/Logo.png"
+        alt="Society Studio Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div class="navbar_logo-fallback" style="display:none;"></div>
+
+      <div class="navbar_name">
+        <span class="navbar_name-bold">Society</span>
+        <span class="navbar_name-light">Studio</span>
+      </div>
+    </a>
+    <ul class="navbar_links">
+      <li><a href="main.html">หน้าหลัก</a></li>
+      <li><a href="shop.html" target="_blank" rel="noopener">ร้านค้า</a></li>
+      <li><a href="plan.html">บริการผ่อนชำระ</a></li>
+      <li><a href="Pawn service.html">บริการขายฝาก</a></li>
+      <li><a href="Contact.html">ช่องทางติดต่อ</a></li>
+    </ul>
+   <div class="navbar_cart" title="ตะกร้าสินค้า" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="cart-badge"></span>
+    </div>
+  </nav>
+
+<!-- ── HEADER ────────────────────────────────────────────────── -->
+<div class="ct-header">
+  <div class="ct-header__inner">
+    <h1 class="ct-header__title">Contact Us</h1>
+    <p class="ct-header__desc">Have questions? We're here to help you find the perfect device and plan.</p>
+  </div>
+</div>
+
+<!-- ── MAIN CONTENT ──────────────────────────────────────────── -->
+<div class="ct-body">
+  <div class="ct-body__inner">
+
+    <!-- LEFT: Contact info cards -->
+    <div class="ct-info">
+
+      <div class="ct-info-card">
+        <div class="ct-info-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="ct-info-card__content">
+          <p class="ct-info-card__title">Visit Us</p>
+          <p class="ct-info-card__text">123 ถนนสุขุมวิท แขวงวัฒนา</p>
+          <p class="ct-info-card__text">เขตวัฒนา กรุงเทพฯ 10110</p>
+        </div>
+      </div>
+
+      <div class="ct-info-card">
+        <div class="ct-info-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.42 1.22 2 2 0 012.42 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <div class="ct-info-card__content">
+          <p class="ct-info-card__title">Call Us</p>
+          <p class="ct-info-card__text">+66 (0) 2-123-4567</p>
+          <p class="ct-info-card__text">+66 (0) 2-123-4568</p>
+        </div>
+      </div>
+
+      <div class="ct-info-card">
+        <div class="ct-info-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <div class="ct-info-card__content">
+          <p class="ct-info-card__title">Email Us</p>
+          <p class="ct-info-card__text">hello@societystudio.com</p>
+          <p class="ct-info-card__text">support@societystudio.com</p>
+        </div>
+      </div>
+
+      <div class="ct-info-card">
+        <div class="ct-info-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="ct-info-card__content">
+          <p class="ct-info-card__title">Working Hours</p>
+          <p class="ct-info-card__text">Mon - Fri: 9:00 AM – 8:00 PM</p>
+          <p class="ct-info-card__text">Sat - Sun: 10:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Contact form -->
+    <div class="ct-form-wrap">
+      <h2 class="ct-form-wrap__title">Send Us a Message</h2>
+
+      <div class="ct-form">
+        <div class="ct-form__row ct-form__row--2col">
+          <div class="ct-form__group">
+            <label class="ct-form__label" for="ctName">Full Name</label>
+            <input class="ct-form__input" id="ctName" type="text" placeholder="John Doe" autocomplete="name">
+          </div>
+          <div class="ct-form__group">
+            <label class="ct-form__label" for="ctEmail">Email Address</label>
+            <input class="ct-form__input" id="ctEmail" type="email" placeholder="john@example.com" autocomplete="email">
+          </div>
+        </div>
+
+        <div class="ct-form__group">
+          <label class="ct-form__label" for="ctPhone">Phone Number <span class="ct-form__optional">(optional)</span></label>
+          <input class="ct-form__input" id="ctPhone" type="tel" placeholder="+66 (0) 8X-XXX-XXXX" autocomplete="tel">
+        </div>
+
+        <div class="ct-form__group">
+          <label class="ct-form__label" for="ctMsg">Your Message</label>
+          <textarea class="ct-form__textarea" id="ctMsg" rows="5" placeholder="Tell us about the device you're looking for, or ask about our installment plans..."></textarea>
+        </div>
+
+        <button class="ct-form__submit" id="ctSubmit" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Send Message
+        </button>
+
+        <!-- Success message (hidden by default) -->
+        <div class="ct-form__success" id="ctSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          ส่งข้อความสำเร็จแล้ว! เราจะติดต่อกลับโดยเร็วที่สุด
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="ct-map-full">
+  <iframe
+    class="ct-map-full__frame"
+  iframe
+    class="ct-map-full__frame"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d296.5024688935641!2d100.3005083541174!3d13.737828470174334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29519223c1ed3%3A0x6e1d506edb934cb1!2zU29jaWV0eSBTdHVkaW8gLSDguJzguYjguK3guJnguKHguLfguK3guJbguLfguK0g4LiC4Liy4LiiLeC4neC4suC4gSDguIvguYjguK3guKHguITguKPguJrguKfguIfguIjguKM!5e0!3m2!1sen!2sth!4v1773898452566!5m2!1sen!2sth"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Society Studio Location"
+  ></iframe>
+</div>
+
+<!-- ── SOCIAL BAR ─────────────────────────────────────────────── -->
+<footer class="footerbar">
+  <div class="footerbar_left">
+    <img src="../img/Logo.png" alt="Society Studio Logo" class="footerbar_logo"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="footerbar_logo-fallback" style="display:none;">S</div>
+    <span class="footerbar_copy">© 2026 Society Studio. All rights reserved.</span>
+  </div>
+  <nav class="footerbar_nav">
+
+    <div class="footerbar_dropdown" id="servicesDropdown">
+      <button class="footerbar_navbtn" id="servicesBtn">บริการอื่นๆ</button>
+      <div class="footerbar_dropdown-menu" id="servicesMenu">
+        <a href="shop.html" class="footerbar_dropdown-item">ร้านค้า</a>
+        <a href="plan.html" class="footerbar_dropdown-item">บริการผ่อนชำระ</a>
+        <a href="Pawn service.html" class="footerbar_dropdown-item">บริการฝากขาย</a>
+      </div>
+    </div>
+
+    <a href="Contact.html" class="footerbar_navbtn">ช่องทางติดต่อ</a>
+    <a href="Contact.html" class="footerbar_navbtn">ติดต่อพนักงาน</a>
+
+  </nav>
+
+  <div class="footerbar_socials">
+    <a href="https://www.facebook.com/SocietyStudioShop/about/" target="_blank" rel="noopener" class="footerbar_social" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://line.me/R/ti/p/@321slhyr?ts=10110214&oat_content=url#~" target="_blank" rel="noopener"class="footerbar_social" aria-label="LINE">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5C21 7.36 16.97 4 12 4S3 7.36 3 11.5c0 3.69 3.27 6.78 7.69 7.37.3.06.71.2.81.45.09.23.06.58.03.81l-.13.78c-.04.23-.18.9.79.49s5.22-3.08 7.12-5.27A6.6 6.6 0 0 0 21 11.5"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@society.studio7?_r=1&_t=ZS-94kyYEZhd7l" target="_blank" rel="noopener"class="footerbar_social" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+    </a>
+  </div>
+
+</footer>
+
+<script>
+document.getElementById('ctSubmit').addEventListener('click'), 
+(function () {
+  const name  = document.getElementById('ctName').value.trim();
+  const email = document.getElementById('ctEmail').value.trim();
+  const msg   = document.getElementById('ctMsg').value.trim();
+
+  // Simple validation
+  if (!name || !email || !msg) {
+    const empty = !name
+      ? document.getElementById('ctName')
+      : !email
+      ? document.getElementById('ctEmail')
+      : document.getElementById('ctMsg');
+    empty.focus();
+    empty.style.borderColor = '#e5533d';
+    setTimeout(() => { empty.style.borderColor = ''; }, 2000);
+    return;
+  }
+
+  // Show success
+  this.style.display = 'none';
+  document.getElementById('ctSuccess').style.display = 'flex';
+
+  // Reset fields
+  document.getElementById('ctName').value  = '';
+  document.getElementById('ctEmail').value = '';
+  document.getElementById('ctPhone').value = '';
+  document.getElementById('ctMsg').value   = '';
+
+  // Reset button after 4s
+  setTimeout(() => {
+    this.style.display = 'flex';
+    document.getElementById('ctSuccess').style.display = 'none';
+  }, 4000);
+});
+
+// Remove red border on input
+['ctName','ctEmail','ctMsg'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function () {
+    this.style.borderColor = '';
+  });
+});
+</script>
+</body>
+</html>
